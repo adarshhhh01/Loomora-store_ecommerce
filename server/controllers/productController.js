@@ -1,0 +1,6 @@
+import Product from '../models/Product.js';
+export const getProducts=async(req,res,next)=>{try{const {category,search,featured}=req.query;const q={};if(category&&category!=='All')q.category=category;if(search)q.name={$regex:search,$options:'i'};if(featured==='true')q.featured=true;const products=await Product.find(q).sort({createdAt:-1});res.json(products);}catch(e){next(e)}};
+export const getProduct=async(req,res,next)=>{try{const p=await Product.findById(req.params.id);if(!p)return res.status(404).json({message:'Product not found'});res.json(p)}catch(e){next(e)}};
+export const createProduct=async(req,res,next)=>{try{const p=await Product.create({...req.body,slug:req.body.name?.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now()});res.status(201).json(p)}catch(e){next(e)}};
+export const updateProduct=async(req,res,next)=>{try{const p=await Product.findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true});if(!p)return res.status(404).json({message:'Product not found'});res.json(p)}catch(e){next(e)}};
+export const deleteProduct=async(req,res,next)=>{try{const p=await Product.findByIdAndDelete(req.params.id);if(!p)return res.status(404).json({message:'Product not found'});res.json({message:'Product deleted'})}catch(e){next(e)}};

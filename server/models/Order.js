@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const orderSchema = new mongoose.Schema({ orderNumber:{type:String,unique:true}, customer:{name:String,email:String,phone:String}, address:{line1:String,line2:String,city:String,state:String,pincode:String}, items:[{productId:{type:mongoose.Schema.Types.ObjectId,ref:'Product'},name:String,image:String,price:Number,quantity:Number}], subtotal:Number, shipping:Number, discount:Number,total:Number,paymentMethod:String,paymentStatus:{type:String,default:'pending'},status:{type:String,default:'Pending'},deliveryPartner:{type:String,default:'Demo delivery partner'},trackingId:String },{timestamps:true});
+export default mongoose.model('Order',orderSchema);
