@@ -17,3 +17,8 @@
 .account-link{font-size:12px;color:#6d1831;font-weight:700;white-space:nowrap}.account-link:hover{text-decoration:underline}
 
 .password-input-wrap{position:relative;display:flex;align-items:center}.auth-card .password-input-wrap input{padding-right:48px}.password-toggle{position:absolute;right:8px;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:7px;background:transparent;color:#715d56;cursor:pointer}.password-toggle:hover{background:#f8f0e9;color:#801936}.password-toggle:focus-visible{outline:2px solid #801936;outline-offset:1px}
+
+/* Accessibility and small-screen product feedback */
+body{font-size:16px}
+.product-added-toast{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;display:flex;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:8px;background:#fffdfb;color:#58142d;box-shadow:0 4px 18px #2b13132b;font-size:14px;font-weight:700;animation:toast-in .18s ease-out}.product-added-toast span{color:#b08a68}.quick-add-confirmed{background:#2f6e52!important;color:white!important}@keyframes toast-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.admin-sidebar .sidebar-logout{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;padding:8px 2px;font-size:0}.admin-sidebar .sidebar-logout svg{width:20px;height:20px;flex:none}.admin-sidebar .back-store:not(.sidebar-logout){display:none}body{font-size:16px}}
